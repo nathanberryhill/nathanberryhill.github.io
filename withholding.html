@@ -14,8 +14,8 @@
         </div>
 </dialog>
 <div class="mortgage"><form id="tax">
-<h2>Federal Withholding Calculator<br>Tax Year 2026</h2>
-<h6><i>Use for filing taxes in calendar year 2027</i></h6><br>
+<h2>Federal Withholding Calculator<br>Tax Year 2027</h2>
+<h6><i>Use for filing taxes in calendar year 2028</i></h6><br>
 Enter Gross Taxable Pay for one period: <input type="text" name="gross" placeholder="" />
 <br><br>
 Select Filing Status:<br> <input type="radio" name="status" value=0 checked/> Single<br> <input type="radio" name="status" value=1 /> Married Filing Jointly<br> <input type="radio" name="status" value=2 /> Married Filing Separately<br> <input type="radio" name="status" value=3 /> Head of Household
@@ -25,7 +25,7 @@ ERS Retirement Contribution (9.5&percnt;): <input type="text" name="erscont" id=
 <br><br>
 401(k) Contribution (<input type="text" name="k401pct" id="k401pct" value="1" style="width:20px; float:none;" /> &percnt;): &nbsp; <input type="text" name="k401" id="k401" value="" readonly />
 <br><br>
-Dental Premium: <input type="text" name="dental" id="dental" value="9.59" />
+Dental Premium: <input type="text" name="dental" id="dental" value="9.40" />
 <br><br>
 FICA Taxes: <input type="text" name="fica" id="fica" value="" readonly />
 <br><br>
@@ -60,13 +60,13 @@ function calculate () {
         var fica_taxable = Gross - D;
         var fica = fica_taxable * .0765;
 
-        lvl0 = [16100, 32200, 16100, 24150]; // aka std ded
-        lvl1 = [12400, 24800, 12400, 17700];
-        lvl2 = [50400, 100800, 50400, 67450];
-        lvl3 = [105700, 211400, 105700, 105700];
-        lvl4 = [201775, 403550, 201775, 201750];
-        lvl5 = [256225, 512450, 256225, 256200];
-        lvl6 = [640600, 768700, 384350, 640600];
+        lvl0 = [16600, 33200, 16600, 24925] // aka std ded
+        lvl1 = [12800, 25600, 12800, 18250];
+        lvl2 = [52025, 104050, 52025, 69650];
+        lvl3 = [109125, 218250, 109125, 109100];
+        lvl4 = [208325, 416650, 208325, 208300];
+        lvl5 = [264550, 529100, 264550, 264550];
+        lvl6 = [661375, 793650, 396825, 661350];
 
         if (isNaN(G) || G < 0 || isNaN(S) || S < 0) {
                 alert("Please check your input again.");
