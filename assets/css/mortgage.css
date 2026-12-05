@@ -47,6 +47,20 @@ input[type=text]:focus {
 	border: 3px solid #449CFE;
 }
 
+input[type=number] {
+	font-family: Courier, Monospace;
+	vertical-align:middle;
+	height: 18px;
+	float:right;
+	border: 3px solid #ccc;
+	outline: none;
+	width: 35%;
+}
+input[type=number]:focus {
+	transition: 0.5s;
+	border: 3px solid #449CFE;
+}
+
 .button {
     background-color: #4CAF50;
     border: none;

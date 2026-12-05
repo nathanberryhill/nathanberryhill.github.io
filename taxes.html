@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html>
 <head>
-<link rel="stylesheet" type="text/css" href="/assets/css/mortgage.css">
+<link rel="stylesheet" type="text/css" href="./assets/css/mortgage.css">
 <meta charset="UTF-8">
-<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="icon" type="image/png" href="./assets/img/favicon.png">
 <title>Nathan Berryhill | Tax Calculator</title>
 </head>
 <body onload="attn()">
@@ -16,9 +16,11 @@
 <div class="mortgage"><form id="tax">
 <h2>Federal Income Tax Calculator<br>Tax Year 2026</h2><br>
 <h6><i>Use for filing taxes in calendar year 2027</i></h6><br>
-Enter Gross Pay: <input type="text" name="gross" placeholder=" W2 Box 1" />
+Enter Gross Pay: <input type="number" name="gross" min="0" placeholder=" W2 Box 1" />
 <br><br>
-Enter Total Withholding: <input type="text" name="wh" placeholder=" W2 Box 2" />
+Enter Total Withholding: <input type="number" name="wh" min="0" placeholder=" W2 Box 2" />
+<br><br>
+Charitable Contributions: <input type="number" id="ccc" name="ccc" value="1000" min="0" max="1000" />
 <br><br>
 Select Filing Status:<br> <input type="radio" name="status" value=0 checked/> Single<br> <input type="radio" name="status" value=1 /> Married Filing Jointly<br> <input type="radio" name="status" value=2 /> Married Filing Separately<br> <input type="radio" name="status" value=3 /> Head of Household
 <div class="btn"><input type="button" class="button" name="submit" value="Calculate" />&nbsp;<input type="reset" class="clear" value="Clear" /></div>
@@ -42,12 +44,27 @@ function closeDialog() {
         document.getElementById("dialog-attn").close();
 }
 
+const ccc_input = document.getElementById('ccc');
+
+ccc_input.addEventListener('input', () => {
+        const max = Number(ccc_input.max);
+        const min = Number(ccc_input.min);
+        const val = Number(ccc_input.value);
+
+        if (ccc_input.value !== '' && val > max) {
+                ccc_input.value = max;
+        } else if (ccc_input.value !== '' && val < min) {
+                ccc_input.value = min;
+        }
+});
+
 document.getElementById("tax").submit.onclick = calculate;
 function calculate () {
         var elt = document.getElementById("tax");
         var G = parseFloat(elt.gross.value);
         var W = parseFloat(elt.wh.value);
         var S = parseFloat(elt.status.value);
+        var CCC = parseFloat(elt.ccc.value)
 
         lvl0 = [16100, 32200, 16100, 24150] // aka std ded
         lvl1 = [12400, 24800, 12400, 17700];
@@ -60,7 +77,7 @@ function calculate () {
         if (isNaN(G) || G < 0 || isNaN(W) || W < 0 || isNaN(S) || S < 0) {
                 alert("Please check your input again.");
         } else {
-                G = G - lvl0[S];
+                G = G - lvl0[S] - CCC;
                 if (G < 0) {tax = 0}
                 else if (G < lvl1[S]) {
                         tax = G * 0.10;
